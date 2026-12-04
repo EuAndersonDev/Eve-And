@@ -2,8 +2,8 @@
  * ✏️  TUDO que é texto/data editável mora aqui.
  */
 
-/** ⚠️ TROCAR pela data real em que vocês começaram (fuso de Brasília). */
-export const RELATIONSHIP_START = '2026-02-14T00:00:00-03:00';
+/** Início do namoro: 28/06/2023 (fuso de Brasília). */
+export const RELATIONSHIP_START = '2023-06-28T00:00:00-03:00';
 
 export const NAME = 'Evellyn';
 export const NICKNAME = 'Minha pequena';
