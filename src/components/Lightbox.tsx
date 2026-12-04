@@ -61,7 +61,7 @@ export default function Lightbox({ index, onClose, onIndex }: Props) {
             <span className="stamp text-gold">
               {String(index! + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
             </span>
-            <button onClick={onClose} data-cursor="fechar" className="stamp rounded-full border border-cream/20 px-4 py-2 text-cream" aria-label="Fechar">
+            <button onClick={onClose} data-cursor="fechar" className="stamp rounded-full border border-cream/20 px-4 py-2 text-cream transition-[border-color,color,transform] duration-300 hover:border-gold hover:text-gold active:scale-95" aria-label="Fechar">
               fechar ✕
             </button>
           </div>
@@ -86,8 +86,8 @@ export default function Lightbox({ index, onClose, onIndex }: Props) {
                 draggable={false}
               />
             </AnimatePresence>
-            <button onClick={() => go(-1)} aria-label="Anterior" data-cursor="" className="absolute left-2 top-1/2 hidden -translate-y-1/2 p-4 font-serif text-4xl text-cream/60 hover:text-gold md:block">‹</button>
-            <button onClick={() => go(1)} aria-label="Próxima" data-cursor="" className="absolute right-2 top-1/2 hidden -translate-y-1/2 p-4 font-serif text-4xl text-cream/60 hover:text-gold md:block">›</button>
+            <button onClick={() => go(-1)} aria-label="Anterior" data-cursor="" className="absolute left-2 top-1/2 hidden -translate-y-1/2 p-4 font-serif text-4xl text-cream/60 transition-[color,transform] duration-300 hover:-translate-x-1 hover:text-gold active:scale-90 md:block">‹</button>
+            <button onClick={() => go(1)} aria-label="Próxima" data-cursor="" className="absolute right-2 top-1/2 hidden -translate-y-1/2 p-4 font-serif text-4xl text-cream/60 transition-[color,transform] duration-300 hover:translate-x-1 hover:text-gold active:scale-90 md:block">›</button>
           </div>
 
           <motion.div

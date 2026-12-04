@@ -7,6 +7,7 @@ import Journey from './components/Journey';
 import Letter from './components/Letter';
 import Finale from './components/Finale';
 import Cursor from './components/Cursor';
+import ProgressRail from './components/ProgressRail';
 import { initSmoothScroll, lockScroll, ScrollTrigger } from './lib/motion';
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
     <>
       <div className="grain" aria-hidden />
       <Cursor />
+      <ProgressRail show={ready} />
       {!ready && <Preloader onDone={() => setReady(true)} />}
       <main className="relative">
         <Hero start={ready} />

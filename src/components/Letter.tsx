@@ -21,7 +21,7 @@ export default function Letter() {
   }, []);
 
   return (
-    <section ref={root} className="relative bg-ink px-6 py-32 md:py-56" aria-label="Carta">
+    <section id="carta" ref={root} className="relative bg-ink px-6 py-32 md:py-56" aria-label="Carta">
       <div className="mx-auto max-w-3xl">
         <p className="stamp mb-12 text-gold">capítulo IV · carta</p>
         <div data-letter className="space-y-8 font-serif text-[7.4vw] leading-[1.22] font-light text-cream md:text-[2.6rem]">

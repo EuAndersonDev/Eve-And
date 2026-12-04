@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { photos } from '../lib/data';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { monthLabel, parts } from '../lib/format';
@@ -15,10 +16,33 @@ function useElapsed(fromIso: string) {
   return { days: Math.floor(s / 86400), hours: Math.floor((s % 86400) / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60 };
 }
 
+/** Cada algarismo rola verticalmente quando muda (só transform + opacity). */
+function Roll({ ch }: { ch: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <span className="relative inline-block overflow-hidden align-bottom">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={ch}
+          className="inline-block"
+          initial={reduce ? false : { y: '-100%', opacity: 0, filter: 'blur(4px)' }}
+          animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+          exit={reduce ? undefined : { y: '100%', opacity: 0, filter: 'blur(4px)' }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {ch}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
 function Digit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="font-serif text-5xl leading-none font-light tabular-nums text-cream md:text-8xl">{String(value).padStart(2, '0')}</span>
+      <span className="font-serif text-5xl leading-none font-light text-cream [font-variant-numeric:lining-nums_tabular-nums] md:text-8xl">
+        {String(value).padStart(2, '0').split('').map((c, i) => <Roll key={i} ch={c} />)}
+      </span>
       <span className="stamp mt-3 text-gold/80">{label}</span>
     </div>
   );
@@ -70,7 +94,7 @@ export default function Journey() {
   }, []);
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-wine px-4 py-32 md:px-10 md:py-48" aria-label="Nossa jornada">
+    <section id="jornada" ref={root} className="relative overflow-hidden bg-wine px-4 py-32 md:px-10 md:py-48" aria-label="Nossa jornada">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-20 h-[480px] w-[480px] rounded-full bg-rose/10 blur-[120px]" />
       <div className="mx-auto max-w-5xl">
         <p className="stamp mb-5 text-gold">capítulo III · tempo</p>
@@ -113,15 +137,15 @@ export default function Journey() {
                     {c.ps.length} {c.ps.length === 1 ? 'memória guardada' : 'memórias guardadas'}
                     {c.ps.find((p) => p.caption)?.caption ? ` · “${c.ps.find((p) => p.caption)!.caption}”` : ''}
                   </p>
-                  <div data-j-fade className={`mt-5 flex gap-2 ${right ? '' : 'md:justify-end'}`}>
+                  <div data-j-fade className={`group/fan mt-5 flex gap-2 ${right ? '' : 'md:justify-end'}`}>
                     {c.ps.slice(0, 3).map((p, k) => (
                       <img
                         key={p.id}
                         src={p.thumb}
                         alt=""
                         loading="lazy"
-                        className="h-24 w-20 rounded-[2px] object-cover ring-1 ring-cream/10 md:h-32 md:w-24"
-                        style={{ transform: `rotate(${(k - 1) * 3}deg)` }}
+                        className="h-24 w-20 rounded-[2px] object-cover ring-1 ring-cream/10 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] [transform:rotate(var(--r))] group-hover/fan:[transform:translateX(var(--fx))_translateY(-6px)_rotate(var(--fr))] hover:!ring-gold/60 md:h-32 md:w-24"
+                        style={{ ['--r' as string]: `${(k - 1) * 3}deg`, ['--fr' as string]: `${(k - 1) * 9}deg`, ['--fx' as string]: `${(k - 1) * 14}px` }}
                       />
                     ))}
                   </div>

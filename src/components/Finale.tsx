@@ -54,7 +54,7 @@ export default function Finale() {
   const mosaic = photos.slice(0, 16);
 
   return (
-    <section ref={root} className="relative grid min-h-[100dvh] place-items-center overflow-hidden bg-ink px-4 py-24" aria-label="Final">
+    <section id="final" ref={root} className="relative grid min-h-[100dvh] place-items-center overflow-hidden bg-ink px-4 py-24" aria-label="Final">
       <div aria-hidden className="absolute inset-0 opacity-[0.16]">
         <div data-f-mosaic className="absolute -inset-[20%] grid grid-cols-4 gap-2 md:grid-cols-8">
           {[...mosaic, ...mosaic].map((p, i) => (

@@ -20,6 +20,7 @@ const SPEEDS = [0.9, 1.25, 1, 1.35, 0.85, 1.15];
 
 function Card({ p, i, onOpen }: { p: Photo; i: number; onOpen: () => void }) {
   const tilt = useRef<HTMLDivElement>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const el = tilt.current;
@@ -68,9 +69,14 @@ function Card({ p, i, onOpen }: { p: Photo; i: number; onOpen: () => void }) {
             height={p.height}
             loading="lazy"
             decoding="async"
+            onLoad={() => setLoaded(true)}
             alt={p.caption ?? `Memória de ${longDate(p.takenAt)}`}
             className="h-full w-full scale-[1.15] object-cover transition-[filter] duration-700 group-hover:saturate-[1.15]"
           />
+          {/* shimmer até a foto carregar */}
+          <span aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700 ${loaded ? 'opacity-0' : 'opacity-100'}`}>
+            <span className="absolute inset-y-0 -left-full w-full animate-shimmer bg-gradient-to-r from-transparent via-cream/10 to-transparent" />
+          </span>
           {/* brilho que segue o ponteiro */}
           <span
             aria-hidden

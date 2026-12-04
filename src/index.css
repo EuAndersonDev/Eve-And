@@ -14,6 +14,17 @@
 
   --ease-cine: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-slide-in: fade-slide-in 0.8s var(--ease-out-expo) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  to { transform: translateX(200%); }
 }
 
 @layer base {
@@ -118,7 +129,9 @@
 @media (prefers-reduced-motion: reduce) {
   .grain, .gold-text { animation: none; }
   *, *::before, *::after {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
