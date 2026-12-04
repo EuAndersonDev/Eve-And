@@ -124,8 +124,8 @@ async function processPhoto({ file, name }, overrides) {
   return {
     id,
     type: 'photo',
-    src: `/media/photos/${id}.webp`,
-    thumb: `/media/photos/${id}-sm.webp`,
+    src: `media/photos/${id}.webp`,
+    thumb: `media/photos/${id}-sm.webp`,
     lqip: `data:image/webp;base64,${lqip.toString('base64')}`,
     width: fullInfo.width,
     height: fullInfo.height,
@@ -164,7 +164,7 @@ async function processVideo({ file, name }, overrides) {
   execFileSync('ffmpeg', ['-y', '-ss', '0.5', '-i', file, '-frames:v', '1', '-vf', "scale='min(1280,iw)':-2", poster], { stdio: 'ignore' });
   return {
     id, type: 'video', takenAt: taken,
-    src: `/media/video/${id}.mp4`, mobile: `/media/video/${id}-mobile.mp4`, poster: `/media/video/${id}-poster.webp`,
+    src: `media/video/${id}.mp4`, mobile: `media/video/${id}-mobile.mp4`, poster: `media/video/${id}-poster.webp`,
     caption: ov.caption ?? null,
   };
 }
