@@ -57,7 +57,7 @@ export default function ScrollFilm() {
       ctx.globalAlpha = 1;
     };
     const render = () => {
-      if (!ctx || vid) return;
+      if (!ctx || vid || !imgs.length) return;
       if (Math.abs(state.drawn - state.p) < 0.0004) return;
       state.drawn = state.p;
       const n = imgs.length;
