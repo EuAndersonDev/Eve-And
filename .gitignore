@@ -3,9 +3,6 @@ dist
 .DS_Store
 *.local
 
-# Mídia pessoal — fora do git enquanto o repositório for público
+# Originais com EXIF completo ficam fora; o site usa public/media (otimizado)
 assets/
-public/media/
 *.tsbuildinfo
-# gerado por npm run media (contém miniaturas das fotos)
-src/data/memories.json
